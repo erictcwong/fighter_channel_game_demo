@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fighter Channel Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="fighter-stat">
+      <div class="name">你</div>
+      <div class="bar"><span id="p-hp"></span></div>
+      <div class="meta">HP <b id="p-hp-n">100</b></div>
+      <div class="bar mp"><span id="p-mp"></span></div>
+      <div class="meta">MP <b id="p-mp-n">100</b></div>
+    </div>
+    <div class="clock">
+      <div>第 <b id="round">1</b> / <b id="round-total">3</b> 回合</div>
+      <div id="timer">3:00</div>
+    </div>
+    <div class="fighter-stat right">
+      <div class="name">對手</div>
+      <div class="bar"><span id="e-hp"></span></div>
+      <div class="meta">HP <b id="e-hp-n">100</b></div>
+      <div class="bar mp"><span id="e-mp"></span></div>
+      <div class="meta">MP <b id="e-mp-n">100</b></div>
+    </div>
+  </header>
+  <p id="log" class="status">撳「開始」擲骰。</p>
+
+  <main class="ring">
+    <div class="fighter you" id="you-body">
+      <div class="head"></div>
+      <div class="torso"></div>
+    </div>
+    <div class="fighter foe" id="foe-body">
+      <div class="head"></div>
+      <div class="torso"></div>
+    </div>
+    <div class="center" id="center">
+      <div class="dice" id="dice" hidden>
+        <div class="die-box"><span class="die-who">你</span><span class="die" id="die-p">-</span><span class="die-role" id="role-p"></span></div>
+        <div class="die-box"><span class="die-who">對手</span><span class="die" id="die-e">-</span><span class="die-role" id="role-e"></span></div>
+      </div>
+      <div class="attack-card" id="attack-card" hidden>
+        <div class="card-who" id="card-who"></div>
+        <div class="card-punch" id="card-punch"></div>
+        <div class="card-zone" id="card-zone"></div>
+        <div class="card-count" id="card-count"></div>
+      </div>
+    </div>
+    <div class="result-card" id="result-card" hidden>
+      <div id="result-main"></div>
+      <div id="result-sub"></div>
+    </div>
+    <div class="choice-cards">
+      <div id="actions"></div>
+      <button id="start" type="button">開始</button>
+    </div>
+  </main>
+
+  <section class="panel">
+    <details class="settings" open>
+      <summary>測試設定（只作測試用）</summary>
+      <div class="settings-grid">
+        <label>攻擊成功扣 HP<input id="set-hitHp" type="number" min="0" max="100" step="1"></label>
+        <label>每次攻擊扣 MP<input id="set-atkMp" type="number" min="0" max="100" step="1"></label>
+        <label>每次防守扣 MP<input id="set-defMp" type="number" min="0" max="100" step="1"></label>
+        <label>回合之間休息回復 MP<input id="set-restMp" type="number" min="0" max="100" step="1"></label>
+        <label>擲骰相同回復 HP 同 MP<input id="set-tieRegen" type="number" min="0" max="100" step="1"></label>
+        <label>防守反應時限（秒）<input id="set-defendTime" type="number" min="1" max="60" step="1"></label>
+        <label>每回合時間（秒）<input id="set-roundTime" type="number" min="5" max="3600" step="1"></label>
+        <label>回合數<input id="set-rounds" type="number" min="1" max="20" step="1"></label>
+      </div>
+      <div class="settings-actions">
+        <button id="apply-settings" type="button">套用</button>
+        <button id="reset-settings" type="button">還原預設值</button>
+        <span id="settings-msg"></span>
+      </div>
+    </details>
+    <p class="note" id="note"></p>
+  </section>
+
+  <script src="game.js"></script>
+</body>
+</html>
